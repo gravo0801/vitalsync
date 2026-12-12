@@ -33,9 +33,10 @@ function normalizeSet(value: unknown, index: number): StrengthSet | null {
   const weightKg = asNumber(set.weightKg);
   const reps = asNumber(set.reps);
   const addedWeightKg = asNumber(set.addedWeightKg);
+  const addedWeightPerSideKg = asNumber(set.addedWeightPerSideKg);
   const machineBaseWeightKg = asNumber(set.machineBaseWeightKg);
 
-  if (weightKg == null && reps == null && addedWeightKg == null && machineBaseWeightKg == null) {
+  if (weightKg == null && reps == null && addedWeightKg == null && addedWeightPerSideKg == null && machineBaseWeightKg == null) {
     return null;
   }
 
@@ -44,6 +45,7 @@ function normalizeSet(value: unknown, index: number): StrengthSet | null {
     reps,
     setNumber: asNumber(set.setNumber) ?? index + 1,
     addedWeightKg,
+    addedWeightPerSideKg,
     machineBaseWeightKg,
     machineBaseWeightEstimated: set.machineBaseWeightEstimated === true,
     estimated: set.estimated === true,

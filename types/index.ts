@@ -19,6 +19,7 @@ export interface StrengthSet {
   reps: number | null;
   setNumber?: number;
   addedWeightKg?: number | null;
+  addedWeightPerSideKg?: number | null;
   machineBaseWeightKg?: number | null;
   machineBaseWeightEstimated?: boolean;
   estimated?: boolean;

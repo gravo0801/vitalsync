@@ -210,6 +210,7 @@ function stableKey(payload: WorkoutSavePayload, requestedKey?: string | null): s
 }
 
 export async function listWorkoutRecords(): Promise<WorkoutRecord[]> {
+  const accessToken = await getFirestoreAdminAccessToken();
   const response = await firestoreRequest(`${FIRESTORE_DOCUMENTS_URL}:runQuery`, {
     method: "POST",
     body: JSON.stringify({
@@ -224,7 +225,7 @@ export async function listWorkoutRecords(): Promise<WorkoutRecord[]> {
         },
       },
     }),
-  });
+  }, accessToken);
   if (!response.ok) throw new Error(`Firestore query failed (${response.status})`);
   const rows = (await response.json()) as Array<{ document?: FirestoreRestDocument }>;
 
@@ -241,7 +242,7 @@ export async function getWorkoutRecord(workoutId: string): Promise<WorkoutRecord
   const safeId = safeWorkoutId(workoutId);
   if (!safeId) return null;
 
-  const document = await getFirestoreDocument(safeId);
+  const document = await getFirestoreDocument(safeId, await getFirestoreAdminAccessToken());
   if (!document) return null;
   const data = decodeFirestoreFields(document.fields ?? {});
   if (data.userId !== PERSONAL_USER_ID) return null;

@@ -34,6 +34,7 @@ function setLoad(set: StrengthSet): string {
   if (set.weightKg != null) return `${set.weightKg}kg`;
 
   const machineLoad = [
+    set.addedWeightPerSideKg != null ? `양쪽 각각 ${set.addedWeightPerSideKg}kg 추가` : "",
     set.machineBaseWeightKg != null ? `기본 ${set.machineBaseWeightKg}kg` : "",
     set.addedWeightKg != null ? `원판 ${set.addedWeightKg}kg` : "",
   ].filter(Boolean);

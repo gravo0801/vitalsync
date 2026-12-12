@@ -58,7 +58,7 @@ export function estimateWorkoutCalories({
 export function calculateSetVolume(set: StrengthSet): number {
   const load =
     set.weightKg ??
-    ((set.machineBaseWeightKg ?? 0) + (set.addedWeightKg ?? 0) || 0);
+    ((set.machineBaseWeightKg ?? 0) + (set.addedWeightKg ?? ((set.addedWeightPerSideKg ?? 0) * 2)) || 0);
   return load * (set.reps ?? 0);
 }
 
@@ -87,11 +87,12 @@ export function setLoadLabel(set: StrengthSet): string {
   }
 
   const parts: string[] = [];
+  if (set.addedWeightPerSideKg != null) parts.push(`양쪽 각각 ${set.addedWeightPerSideKg}kg 추가`);
   if (set.machineBaseWeightKg != null) {
     parts.push(`기본 ${set.machineBaseWeightKg}kg${set.machineBaseWeightEstimated ? "(추정)" : ""}`);
   }
   if (set.addedWeightKg != null) parts.push(`원판 ${set.addedWeightKg}kg`);
-  return parts.length > 0 ? parts.join(" + ") : "체중";
+  return parts.length > 0 ? parts.join(" + ") : "중량 미기록";
 }
 
 export function setRepsLabel(set: StrengthSet): string {
@@ -110,6 +111,7 @@ export function summarizeSets(sets: StrengthSet[]): string {
       set.weightKg ?? "bodyweight",
       set.machineBaseWeightKg ?? "no-base",
       set.addedWeightKg ?? "no-added",
+      set.addedWeightPerSideKg ?? "no-per-side",
       set.machineBaseWeightEstimated ? "estimated-base" : "exact-base",
       set.estimated ? "estimated" : "exact",
       set.reps ?? "unknown-reps",
